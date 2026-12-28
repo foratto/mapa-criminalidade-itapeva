@@ -4,7 +4,7 @@ Veja onde, quando e quais crimes foram registrados em cada bairro e rua de Itape
 
 **Endereço do site:** https://foratto.github.io/mapa-criminalidade-itapeva/
 
-Desenvolvido por **Foratto**. É irmão do [mapa de Campinas](https://github.com/foratto/mapa-criminalidade-campinas).
+Desenvolvido por **Foratto**.
 
 ![Mapa de Itapeva e Nova Campina com a concentração de registros](imagens/mapa.png)
 
@@ -34,9 +34,9 @@ Desenvolvido por **Foratto**. É irmão do [mapa de Campinas](https://github.com
 
 ## Proteção das vítimas
 
-As duas cidades são pequenas, então os cuidados são maiores que no mapa de Campinas:
+As duas cidades são pequenas, então o cuidado com cada registro é maior:
 
-- Os registros de estupro têm **só o mês e o tipo**. Cidade, bairro, rua, local, dia e hora foram retirados do site e dos arquivos deste repositório.
+- Os registros de estupro têm **só o mês e o tipo**. Cidade, bairro, rua, local, dia e hora foram retirados de cada registro. A aba Ajuda traz só totais por região de Itapeva, tipo de lugar, período do dia, demora até o registro e cidade: arredondados de 5 em 5, sem número abaixo de 10 e até o último semestre completo.
 - Quando a SSP oculta o endereço e o bairro tem menos de 10 registros, o bairro também foi retirado.
 
 **Se você precisa de ajuda:** 190 (Polícia Militar), 180 (Central de Atendimento à Mulher) ou Disque 100 (violência contra crianças e adolescentes).
@@ -77,7 +77,7 @@ python3 atualiza.py registra   # anota quais planilhas já entraram
 | `area.py` | Cidades, coordenadas e enquadramento do mapa |
 | `etl.py`, `bairros_iguais.py` | Leem as planilhas e unem as grafias dos bairros |
 | `trechos.py`, `malha.py`, `enderecos.py` | Ligam registros e endereços às ruas |
-| `comparacao.cjs`, `alerta.py` | Base de comparação dos trajetos e totais de estupros |
+| `comparacao.cjs`, `alerta.py`, `regioes.py` | Base de comparação dos trajetos e totais de estupros |
 | `geo.py`, `base.py`, `delegacias.py` | Mapa de fundo e delegacias |
 | `prova_site.cjs` | Abre o site no celular e no computador e testa as abas |
 
