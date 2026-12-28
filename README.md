@@ -49,6 +49,7 @@ As duas cidades são pequenas, então o cuidado com cada registro é maior:
 | Endereços | IBGE, Cadastro Nacional de Endereços para Fins Estatísticos |
 | Delegacias | Polícia Civil de São Paulo e Assembleia Legislativa (Nova Campina, lista de 2018) |
 | Ruas e mapa de fundo | Overture Maps Foundation e © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) |
+| Imagem de satélite | CBERS-4A, câmera WPM, agosto de 2025. INPE/CRESDA, no [acervo aberto da AWS](https://registry.opendata.aws/cbers/). Os arquivos de `docs/sat/` são derivados dela e seguem a licença [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.pt-br) |
 
 ## Para quem programa
 
@@ -79,6 +80,7 @@ python3 atualiza.py registra   # anota quais planilhas já entraram
 | `trechos.py`, `malha.py`, `enderecos.py` | Ligam registros e endereços às ruas |
 | `comparacao.cjs`, `alerta.py`, `regioes.py` | Base de comparação dos trajetos e totais de estupros |
 | `geo.py`, `base.py`, `delegacias.py` | Mapa de fundo e delegacias |
+| `satelite.py` | Gera a imagem de satélite em `docs/sat/`. Não faz parte da atualização mensal. Precisa também de `pip install rasterio pillow` |
 | `prova_site.cjs` | Abre o site no celular e no computador e testa as abas |
 
 ## Encontrou um erro?
