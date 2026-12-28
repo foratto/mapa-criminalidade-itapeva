@@ -10,12 +10,14 @@ Desenvolvido por **Foratto**.
 
 ## O que dá para fazer
 
-- **Mapa:** ver a concentração de registros e, de perto, as ruas coloridas pela quantidade. Dá para buscar um endereço.
+- **Mapa:** ver a concentração de registros e, de perto, as ruas coloridas pela quantidade. Dá para buscar um endereço, ver os registros perto de você e ligar a imagem de satélite.
 - **Filtros:** cidade, bairro, ano, tipo de crime, horário e dia da semana.
 - **Horários:** ver as horas e os dias com mais registros e a evolução mês a mês.
 - **Lugares:** ver as listas de bairros e ruas, comparar dois bairros e abrir a página de um bairro.
 - **Trajeto:** ver os registros perto de um caminho, de carro ou a pé.
-- **Ajuda:** saber o que fazer depois de um crime e onde ficam as delegacias.
+- **Ajuda:** saber o que fazer depois de um crime e onde ficam as delegacias. Traz também os totais de estupros.
+- **Dados:** comparar os anos e ver a fonte e os limites dos dados.
+- **Compartilhar:** enviar uma imagem do mapa e um link com os filtros. Sua localização e seu trajeto não vão junto.
 
 ![Horas e dias com mais registros](imagens/horarios.png)
 
@@ -50,11 +52,13 @@ As duas cidades são pequenas, então o cuidado com cada registro é maior:
 | Delegacias | Polícia Civil de São Paulo e Assembleia Legislativa (Nova Campina, lista de 2018) |
 | Ruas e mapa de fundo | Overture Maps Foundation e © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) |
 | Satélite, de longe | CBERS-4A, câmera WPM, agosto de 2025. INPE/CRESDA, no [acervo aberto da AWS](https://registry.opendata.aws/cbers/). Os arquivos de `docs/sat/` são derivados dela e seguem a licença [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.pt-br) |
-| Satélite, de perto | [Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9), carregada direto do serviço da Esri. Não há cópia neste repositório. A chave de `docs/esri.json` só abre mapas base, é restrita ao endereço do site e vence em até um ano |
+| Satélite, de perto | [Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9), carregada direto do serviço da Esri. Não há cópia neste repositório. A chave de `docs/esri.json` fica visível porque o navegador precisa dela. Ela só dá acesso a mapas base e tem prazo de validade |
 
 ## Para quem programa
 
-O site é estático: HTML, JavaScript puro e arquivos de dados, sem servidor. O endereço, a localização e o trajeto não saem do navegador.
+O site é estático: HTML, JavaScript puro e arquivos de dados, sem servidor. O endereço, a localização e o trajeto não são enviados a nenhum servidor.
+
+Com o satélite ligado, as imagens vêm de fora: o GitHub, que hospeda o site, e a Esri recebem o endereço de internet (IP) do aparelho e sabem qual área foi aberta. Isso pode indicar a localização aproximada. Sem o satélite, a Esri não recebe nada.
 
 ```bash
 python3 -m http.server 8000 --directory docs
