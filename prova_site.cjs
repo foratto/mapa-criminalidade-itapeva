@@ -1,7 +1,7 @@
 // Abre o site no celular e no computador, passa por todas as abas, calcula um trajeto de carro. Uso: node prova_site.cjs PASTA_DO_SITE PASTA_DAS_FOTOS
 const fs=require('fs'),path=require('path'),http=require('http'),{chromium}=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
-const S=path.resolve(process.argv[2]),F=process.argv[3],M=JSON.parse(fs.readFileSync(S+'/meta.json')),T={html:'text/html',js:'text/javascript',json:'application/json',csv:'text/csv'},er=[];
-const sv=http.createServer((q,r)=>{const f=path.join(S,q.url=='/'?'index.html':path.basename(q.url.split('?')[0]));fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':T[f.split('.').pop()]||'text/plain'});r.end(e?'':b)})}).listen(0,async()=>{
+const S=path.resolve(process.argv[2]),F=process.argv[3],M=JSON.parse(fs.readFileSync(S+'/meta.json')),T={html:'text/html',js:'text/javascript',json:'application/json',csv:'text/csv',webp:'image/webp'},er=[];
+const sv=http.createServer((q,r)=>{const f=path.join(S,q.url=='/'?'index.html':path.normalize('/'+q.url.split('?')[0]));fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':T[f.split('.').pop()]||'text/plain'});r.end(e?'':b)})}).listen(0,async()=>{
 const b=await chromium.launch();try{await Promise.all([[{viewport:{width:390,height:800},isMobile:true,hasTouch:true},'celular'],[{viewport:{width:1280,height:900}},'computador']].map(async([o,n])=>{
 const p=await(await b.newContext(o)).newPage(),ok=(c,t)=>c||er.push(n+': '+t);p.setDefaultTimeout(15000);p.on('pageerror',e=>er.push(n+': '+e.message));p.on('console',m=>m.type()=='error'&&!/favicon/.test(m.location().url)&&er.push(n+': '+m.text()));
 await p.goto(`http://localhost:${sv.address().port}/`);await p.waitForFunction(()=>document.getElementById('carga').hidden,{timeout:40000});
@@ -9,7 +9,10 @@ const tx=i=>p.innerText('#'+i),nu=async i=>+(await tx(i)).replace(/\D/g,'');ok(a
 for(const a of['mapa','quando','lugares','alerta','dados','trajeto']){await p.click('#a-'+a);await p.waitForTimeout(300);ok(await p.isVisible('#p-'+a),'aba '+a+' não abriu');ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'sobra na largura em '+a);await p.screenshot({path:`${F}/${n}-${a}.png`,fullPage:true})}
 // filtro de cidade: a soma das duas mais os estupros, que não têm cidade, dá o total
 await p.click('#a-mapa');if(n=='celular')await p.click('#maisf');const cs=[];for(const k of['0','1']){await p.selectOption('#fcid',k);await p.waitForTimeout(200);cs.push(await nu('total'));await p.screenshot({path:`${F}/${n}-cidade${k}.png`})}ok(cs.every((v,i)=>v==M.por_cidade[i])&&cs[0]+cs[1]+M.sexuais==M.linhas,'cidades não somam '+cs);await p.selectOption('#fcid','-1');
-await p.click('#a-trajeto');for(const[i,v]of[['tde','centro'],['tpa','jardim maringa']]){await p.fill('#'+i,v);await p.keyboard.press('Enter')}await p.selectOption('#tho','18');
+await p.click('#a-trajeto');if(fs.existsSync(S+'/sat')){await p.click('#a-mapa');ok(await p.evaluate(()=>!performance.getEntriesByType('resource').some(e=>/\/sat\//.test(e.name))),'baixou satélite sem pedir');
+await p.click('#mapa .sb');await p.waitForResponse(q=>/\/sat\/.*webp/.test(q.url())&&q.ok());await p.waitForTimeout(1200);ok(await p.isVisible('#mapa .sc'),'satélite sem crédito');await p.screenshot({path:`${F}/${n}-satelite.png`});
+await p.click('#mapa .sb');ok(!await p.isVisible('#mapa .sc'),'satélite não desligou');await p.click('#a-trajeto')}
+for(const[i,v]of[['tde','centro'],['tpa','jardim maringa']]){await p.fill('#'+i,v);await p.keyboard.press('Enter')}await p.selectOption('#tho','18');
 const r={};for(const m of['c','p']){await p.selectOption('#tmo',m);if(m=='c')await p.click('#vai');await p.waitForFunction(()=>!document.getElementById('rtr').hidden&&!document.getElementById('vai').disabled);for(const q of['0','1']){await p.selectOption('#tan',q);r[m+q]=await nu('ntr');if(q=='1')r['texto'+m]=await tx('dtr')}ok(r[m+'0']>0&&r[m+'1']<=r[m+'0'],'trajeto com número estranho')}
 r.periodo=await p.evaluate(()=>document.getElementById('tan').selectedOptions[0].text);await p.screenshot({path:`${F}/${n}-trajeto.png`,fullPage:true});console.log(n,JSON.stringify(r),await tx('sub'))}))}catch(e){er.push(e.message)}
 await b.close();sv.close();er.forEach(e=>console.log('ERRO',e));process.exitCode=er.length?1:0});
