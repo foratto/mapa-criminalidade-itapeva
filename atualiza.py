@@ -102,6 +102,8 @@ def confere():
         if len(set(m0['bairros'][:15])-set(m1['bairros'][:40])): P.append('bairros grandes mudaram de nome: '+str(set(m0['bairros'][:15])-set(m1['bairros'][:40])))
         al=ler(SITE+'/alerta.json')
         if al['total']!=len(s): A.append(f"alerta com {al['total']} e tabela com {len(s)} estupros")
+    al=ler(SITE+'/alerta.json');rec=[v for k in('lugar','periodo','demora','cidade') for v in(al.get(k) or []) if v is not None]+[r['n'] for r in al['regioes'] if r['n'] is not None]
+    if set(al)-{'total','vulneravel','anos','ate','base','lugar','periodo','demora','cidade','regioes'} or any(v<10 or v%5 for v in rec) or (al['ate']+1)%6 or len(al['regioes'])!=7 or any(set(r)!={'nome','ex','n'} for r in al['regioes']): P.append('PRIVACIDADE: alerta.json com campo, número ou período que não deveria ter')
     q=b[b.x.notna()].groupby(['x','y']).rua.nunique();q=q[q>=12]
     if len(q): P.append(f'possível ponto genérico novo da SSP (muitas ruas no mesmo ponto): {q.to_dict()}; ver GENERICOS em area.py')
     c,t=roda('node','prova_site.cjs',SITE,TRAB,cwd=COD);print(t.strip())
