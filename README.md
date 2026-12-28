@@ -2,7 +2,7 @@
 
 Veja onde, quando e quais crimes foram registrados em cada bairro e rua de Itapeva e Nova Campina (SP), com dados oficiais da Secretaria da Segurança Pública de São Paulo (SSP-SP).
 
-**Endereço do site, quando publicado:** https://foratto.github.io/mapa-criminalidade-itapeva/
+**Endereço do site:** https://foratto.github.io/mapa-criminalidade-itapeva/
 
 Desenvolvido por **Foratto**. É irmão do [mapa de Campinas](https://github.com/foratto/mapa-criminalidade-campinas).
 
